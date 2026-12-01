@@ -4,7 +4,7 @@ const PoliticaCookies = () => {
   return (
     <LegalLayout title="Política de Cookies" updated="18 de octubre de 2026">
       <p>
-        Una cookie es un pequeño archivo que se almacena en tu navegador cuando visitás un sitio web. Esta página
+        Una cookie es un pequeño archivo que se almacena en tu navegador cuando visitas un sitio web. Esta página
         explica qué cookies usa este sitio y para qué.
       </p>
 
@@ -25,7 +25,7 @@ const PoliticaCookies = () => {
 
       <h2>2. Cómo gestionar las cookies</h2>
       <p>
-        Podés permitir, bloquear o eliminar las cookies instaladas en tu navegador en cualquier momento desde la
+        Puedes permitir, bloquear o eliminar las cookies instaladas en tu navegador en cualquier momento desde la
         configuración del propio navegador:
       </p>
       <ul>
@@ -39,7 +39,7 @@ const PoliticaCookies = () => {
           <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a>
         </li>
       </ul>
-      <p>Tené en cuenta que bloquear ciertas cookies puede afectar algunas funcionalidades del sitio.</p>
+      <p>Ten en cuenta que bloquear ciertas cookies puede afectar algunas funcionalidades del sitio.</p>
 
       <h2>3. Cambios en esta política</h2>
       <p>

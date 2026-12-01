@@ -5,7 +5,7 @@ const PoliticaPrivacidad = () => {
     <LegalLayout title="Política de Privacidad" updated="18 de octubre de 2026">
       <p>
         En Entre Vetas respetamos tu privacidad y nos comprometemos a proteger los datos personales que nos
-        proporciones. Esta política explica qué información recogemos, cómo la usamos y qué derechos tenés al
+        proporciones. Esta política explica qué información recogemos, cómo la usamos y qué derechos tienes al
         respecto, en cumplimiento del Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 de
         Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).
       </p>
@@ -18,7 +18,7 @@ const PoliticaPrivacidad = () => {
       </ul>
 
       <h2>2. Qué datos recogemos</h2>
-      <p>Recogemos datos personales cuando nos contactás, a través de:</p>
+      <p>Recogemos datos personales cuando nos contactas, a través de:</p>
       <ul>
         <li><strong>Formulario de contacto del sitio:</strong> nombre, apellido, email o teléfono, y el contenido de tu consulta.</li>
         <li><strong>WhatsApp:</strong> tu nombre (tal como figura en tu perfil), número de teléfono y el contenido de la conversación.</li>
@@ -55,9 +55,9 @@ const PoliticaPrivacidad = () => {
       </p>
 
       <h2>7. Tus derechos</h2>
-      <p>Tenés derecho a:</p>
+      <p>Tienes derecho a:</p>
       <ul>
-        <li><strong>Acceder</strong> a los datos que tenemos sobre vos</li>
+        <li><strong>Acceder</strong> a los datos que tenemos sobre ti</li>
         <li><strong>Rectificar</strong> datos inexactos</li>
         <li><strong>Suprimir</strong> tus datos ("derecho al olvido")</li>
         <li><strong>Limitar</strong> u <strong>oponerte</strong> al tratamiento</li>
@@ -65,9 +65,9 @@ const PoliticaPrivacidad = () => {
         <li><strong>Retirar tu consentimiento</strong> en cualquier momento</li>
       </ul>
       <p>
-        Para ejercer cualquiera de estos derechos, escribinos a{" "}
-        <a href="mailto:monteleonegabrieldino@gmail.com">monteleonegabrieldino@gmail.com</a>. Si considerás que no
-        hemos atendido tu solicitud correctamente, podés presentar una reclamación ante la{" "}
+        Para ejercer cualquiera de estos derechos, escríbenos a{" "}
+        <a href="mailto:monteleonegabrieldino@gmail.com">monteleonegabrieldino@gmail.com</a>. Si consideras que no
+        hemos atendido tu solicitud correctamente, puedes presentar una reclamación ante la{" "}
         <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos (AEPD)</a>.
       </p>
 

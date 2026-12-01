@@ -89,15 +89,15 @@ export const translations: Record<Language, Record<string, string>> = {
     "contact.title": "Hablemos de tu proyecto.",
     "contact.subtitle": "Cuéntame tu idea y envíame fotos del espacio: te doy una primera estimación sin compromiso.",
     "contact.cta": "Escríbeme por WhatsApp",
-    "contact.form.toggle": "O escríbime por formulario",
+    "contact.form.toggle": "O escríbeme por formulario",
     "contact.form.firstName": "Nombre",
     "contact.form.lastName": "Apellido",
     "contact.form.contact": "Email o teléfono",
     "contact.form.message": "¿Qué estás buscando?",
     "contact.form.submit": "Enviar",
     "contact.form.sending": "Enviando…",
-    "contact.form.success": "¡Gracias! Te contesto a la brevedad.",
-    "contact.form.error": "Hubo un problema. Probá de nuevo o escribime por WhatsApp.",
+    "contact.form.success": "¡Gracias! Te respondo lo antes posible.",
+    "contact.form.error": "Ha habido un problema. Inténtalo de nuevo o escríbeme por WhatsApp.",
 
     // Footer
     "footer.contact.title": "Contacto",
