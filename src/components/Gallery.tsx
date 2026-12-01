@@ -12,7 +12,6 @@ import galleryEscaleraDespues from "@/assets/gallery-escalera-despues.webp";
 import galleryDeckComposite from "@/assets/gallery-deck-composite.webp";
 import galleryDeckPiscina from "@/assets/gallery-deck-piscina.webp";
 import video1 from "@/assets/video-1.mp4";
-import galleryProceso from "@/assets/gallery-proceso.webp";
 import galleryBg from "@/assets/gallery-bg.mp4";
 
 type GalleryItem =
@@ -75,15 +74,14 @@ const Gallery = () => {
   const { t } = useLanguage();
 
   const projects: GalleryItem[] = [
-    // Rows 1-2: pérgola (alta) + altillo + caseta + video taller + celosía
+    // Rows 1-2: pérgola (alta) + caseta (alta) + altillo + video taller
     { type: "image", src: galleryPergola, alt: "Pérgola de madera exterior", labelKey: "gallery.4", altKey: "gallery.4.alt", span: "md:col-span-1 md:row-span-2" },
+    { type: "image", src: galleryCaseta, alt: "Caseta de madera", labelKey: "gallery.8", altKey: "gallery.8.alt", span: "md:col-span-1 md:row-span-2" },
     { type: "image", src: gallery2, alt: "Altillo de madera maciza", labelKey: "gallery.2", altKey: "gallery.2.alt" },
-    { type: "image", src: galleryCaseta, alt: "Caseta de madera", labelKey: "gallery.8", altKey: "gallery.8.alt" },
     { type: "video", src: video1, labelKey: "gallery.5", altKey: "gallery.5.alt" },
-    { type: "image", src: gallery1, alt: "Celosía de listones de madera", labelKey: "gallery.1", altKey: "gallery.1.alt" },
-    // Rows 3-4: portón (grande, horizontal) + proceso (alta)
+    // Rows 3-4: portón (grande, horizontal) + celosía (alta)
     { type: "image", src: galleryPortonWide, alt: "Portón verja de madera", labelKey: "gallery.7", altKey: "gallery.7.alt", span: "md:col-span-2 md:row-span-2" },
-    { type: "image", src: galleryProceso, alt: "Proceso de instalación", labelKey: "gallery.6", altKey: "gallery.6.alt", span: "md:col-span-1 md:row-span-2" },
+    { type: "image", src: gallery1, alt: "Celosía de listones de madera", labelKey: "gallery.1", altKey: "gallery.1.alt", span: "md:col-span-1 md:row-span-2" },
     // Rows 5-6: tarima y pérgola (alta) + slider deck piscina (deck, escalera y tarima)
     { type: "image", src: galleryDeckPergola, alt: "Tarima y pérgola", labelKey: "gallery.9", altKey: "gallery.9.alt", span: "md:col-span-1 md:row-span-2" },
     {
