@@ -27,10 +27,12 @@ const ContactForm = () => {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({
-          firstName: form.firstName,
-          lastName: form.lastName,
-          contact: form.contact,
-          message: form.message,
+          Nombre: form.firstName,
+          Apellido: form.lastName,
+          Contacto: form.contact,
+          Mensaje: form.message,
+          _subject: `Nueva consulta desde la web: ${form.firstName} ${form.lastName}`.trim(),
+          ...(form.contact.includes("@") ? { _replyto: form.contact.trim() } : {}),
         }),
       });
       if (res.ok) {

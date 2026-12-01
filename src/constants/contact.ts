@@ -19,7 +19,5 @@ export const WHATSAPP_URL_FAB = waWithText(
   "Hola Dino, me gustaría pedir información."
 );
 
-// Formulario de contacto — PENDIENTE: reemplazar por el endpoint real de Formspree
-// (se consigue gratis en formspree.io, creando un formulario que apunte al mail de Dino).
-// Hasta entonces el formulario no va a enviar nada real.
-export const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/XXXXXXXX";
+// Formulario de contacto: los envíos llegan por email a Dino a través de Formspree.
+export const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/mwlogvrn";
