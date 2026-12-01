@@ -17,7 +17,7 @@ export const trackEvent = (eventName: string, params?: Record<string, string>) =
 
 // source identifica desde qué botón/sección se originó el clic,
 // para saber qué parte de la web genera más contactos reales.
-export const trackWhatsAppClick = (source: "hero" | "contact" | "fab") =>
+export const trackWhatsAppClick = (source: "hero" | "contact" | "fab" | "footer_zone") =>
   trackEvent("whatsapp_click", { source });
 
 export const trackEmailClick = () => trackEvent("email_click");

@@ -1,7 +1,7 @@
 import { useLanguage } from "@/i18n/LanguageContext";
 import fullLogo from "@/assets/ev-logo-stacked.webp";
-import { WHATSAPP_FORMATTED } from "@/constants/contact";
-import { trackEmailClick, trackInstagramClick, trackEvent } from "@/lib/analytics";
+import { WHATSAPP_FORMATTED, WHATSAPP_URL_ZONE } from "@/constants/contact";
+import { trackEmailClick, trackInstagramClick, trackEvent, trackWhatsAppClick } from "@/lib/analytics";
 
 const ZONES = ["Altea", "Benidorm", "Calpe", "Polop", "La Nucía", "Albir", "Alfaz del Pi"];
 
@@ -73,6 +73,16 @@ const Footer = () => {
               <li key={zone}>{zone}</li>
             ))}
           </ul>
+          <a
+            href={WHATSAPP_URL_ZONE}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick("footer_zone")}
+            className="group inline-flex items-center gap-1.5 mt-5 text-sm text-foreground/80 underline underline-offset-4 decoration-border hover:decoration-foreground hover:text-foreground transition-colors duration-300"
+          >
+            {t("footer.zones.other")}
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+          </a>
         </div>
       </div>
 

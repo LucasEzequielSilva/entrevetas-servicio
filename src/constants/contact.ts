@@ -12,6 +12,9 @@ export const WHATSAPP_URL_HERO = waWithText(
 export const WHATSAPP_URL_CONTACT = waWithText(
   "Hola Dino, quiero contarte mi proyecto y pedirte presupuesto."
 );
+export const WHATSAPP_URL_ZONE = waWithText(
+  "Hola Dino, quería consultar si trabajas en mi zona."
+);
 export const WHATSAPP_URL_FAB = waWithText(
   "Hola Dino, me gustaría pedir información."
 );
