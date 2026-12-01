@@ -13,12 +13,23 @@ const Footer = () => {
 
   return (
     <footer className="pt-14 pb-8 px-6 md:px-10 border-t border-border">
-      <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-[auto_auto_auto] md:justify-start gap-10 md:gap-x-20 lg:gap-x-28 items-start text-center md:text-left">
+      <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-[auto_auto_auto_auto] lg:justify-between gap-10 md:gap-x-10 lg:gap-x-16 items-start text-center md:text-left">
         <img
           src={fullLogo}
           alt="Entre Vetas - Carpintería a medida en Altea"
-          className="h-[130px] md:h-[150px] w-auto mx-auto md:mx-0"
+          className="h-[130px] md:h-[150px] w-auto mx-auto md:mx-0 md:col-span-3 lg:col-span-1"
         />
+
+        <div>
+          <h3 className={headingClass}>{t("services.label")}</h3>
+          <ul className="space-y-2.5 text-sm text-muted-foreground">
+            {[1, 2, 3, 4].map((n) => (
+              <li key={n}>
+                <a href="/#services" className={linkClass}>{t(`services.${n}.title`)}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div>
           <h3 className={headingClass}>{t("footer.contact.title")}</h3>
@@ -39,12 +50,12 @@ const Footer = () => {
               </a>
             </li>
             <li>
-              <a href="mailto:monteleonegabrieldino@gmail.com" onClick={trackEmailClick} className={`inline-flex items-center gap-2 break-all ${linkClass}`}>
+              <a href="mailto:monteleonegabrieldino@gmail.com" onClick={trackEmailClick} className={`inline-flex items-center gap-2 ${linkClass}`}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 shrink-0">
                   <rect x="2" y="4" width="20" height="16" rx="2" />
                   <path d="m22 7-10 6L2 7" />
                 </svg>
-                monteleonegabrieldino@gmail.com
+                <span>monteleonegabrieldino<wbr />@gmail.com</span>
               </a>
             </li>
             <li>
