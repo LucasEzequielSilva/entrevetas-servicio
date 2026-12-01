@@ -87,14 +87,24 @@ const Hero = () => {
 
       {/* Header (always visible, white) */}
       <nav className={`fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-8 md:px-16 py-3 transition-shadow duration-500 bg-white ${scrolled ? "shadow-sm" : "shadow-none"}`}>
-        <motion.img
-          src={navLogoDark}
-          alt="Entre Vetas"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="h-[36px] md:h-[44px] w-auto"
-        />
+        <a
+          href="/"
+          aria-label="Entre Vetas — inicio"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="shrink-0"
+        >
+          <motion.img
+            src={navLogoDark}
+            alt="Entre Vetas"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="h-[36px] md:h-[44px] w-auto"
+          />
+        </a>
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
