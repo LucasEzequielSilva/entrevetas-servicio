@@ -10,7 +10,7 @@ export const translations: Record<Language, Record<string, string>> = {
 
     // Hero
     "hero.title": "Carpintería a medida y cuidado del hogar en Altea",
-    "hero.subtitle": "Diseño, fabrico e instalo cada pieza yo mismo. Madera elegida para el sol y el salitre del Mediterráneo.",
+    "hero.subtitle": "Diseño, fabrico e instalo cada pieza a medida. Madera elegida para el sol y el salitre del Mediterráneo.",
     "hero.whatsapp": "Pedir presupuesto",
     "hero.services": "Ver trabajos",
 
