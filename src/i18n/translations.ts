@@ -106,6 +106,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "footer.legal.aviso": "Aviso Legal",
     "footer.legal.privacidad": "Política de Privacidad",
     "footer.legal.cookies": "Política de Cookies",
+
+    // 404
+    "notfound.title": "Página no encontrada",
+    "notfound.text": "La página que buscas no existe o se ha movido.",
+    "notfound.back": "Volver al inicio",
   },
   en: {
     "nav.gallery": "Work",
@@ -196,6 +201,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "footer.legal.aviso": "Legal Notice",
     "footer.legal.privacidad": "Privacy Policy",
     "footer.legal.cookies": "Cookie Policy",
+
+    // 404
+    "notfound.title": "Page not found",
+    "notfound.text": "The page you're looking for doesn't exist or has been moved.",
+    "notfound.back": "Back to home",
   },
   de: {
     "nav.gallery": "Arbeiten",
@@ -286,6 +296,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "footer.legal.aviso": "Impressum",
     "footer.legal.privacidad": "Datenschutzrichtlinie",
     "footer.legal.cookies": "Cookie-Richtlinie",
+
+    // 404
+    "notfound.title": "Seite nicht gefunden",
+    "notfound.text": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "notfound.back": "Zur Startseite",
   },
   nl: {
     "nav.gallery": "Werk",
@@ -376,6 +391,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "footer.legal.aviso": "Juridische Mededeling",
     "footer.legal.privacidad": "Privacybeleid",
     "footer.legal.cookies": "Cookiebeleid",
+
+    // 404
+    "notfound.title": "Pagina niet gevonden",
+    "notfound.text": "De pagina die u zoekt bestaat niet of is verplaatst.",
+    "notfound.back": "Terug naar home",
   },
   fr: {
     "nav.gallery": "Travaux",
@@ -466,6 +486,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "footer.legal.aviso": "Mentions Légales",
     "footer.legal.privacidad": "Politique de Confidentialité",
     "footer.legal.cookies": "Politique de Cookies",
+
+    // 404
+    "notfound.title": "Page introuvable",
+    "notfound.text": "La page que vous recherchez n'existe pas ou a été déplacée.",
+    "notfound.back": "Retour à l'accueil",
   },
   it: {
     "nav.gallery": "Lavori",
@@ -556,5 +581,10 @@ export const translations: Record<Language, Record<string, string>> = {
     "footer.legal.aviso": "Note Legali",
     "footer.legal.privacidad": "Politica sulla Privacy",
     "footer.legal.cookies": "Politica sui Cookie",
+
+    // 404
+    "notfound.title": "Pagina non trovata",
+    "notfound.text": "La pagina che cerchi non esiste o è stata spostata.",
+    "notfound.back": "Torna alla home",
   },
 };

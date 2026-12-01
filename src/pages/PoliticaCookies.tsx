@@ -46,11 +46,6 @@ const PoliticaCookies = () => {
         Si en el futuro incorporamos nuevas cookies o herramientas, actualizaremos esta página y, cuando corresponda,
         el mecanismo de consentimiento del sitio.
       </p>
-
-      <p className="text-sm text-muted-foreground mt-10">
-        Este texto es un modelo orientativo y no sustituye el asesoramiento de un profesional. Se recomienda su
-        revisión por un gestor o asesor legal antes de su publicación definitiva.
-      </p>
     </LegalLayout>
   );
 };

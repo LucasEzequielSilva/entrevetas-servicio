@@ -11,12 +11,9 @@ const AvisoLegal = () => {
 
       <h2>1. Datos identificativos</h2>
       <ul>
-        <li><strong>Titular:</strong> Dino Monteleone [PENDIENTE: confirmar nombre completo o razón social si corresponde]</li>
-        <li><strong>NIF/CIF:</strong> [PENDIENTE]</li>
-        <li><strong>Domicilio:</strong> [PENDIENTE — ver nota sobre dirección de contacto más abajo]</li>
         <li><strong>Correo electrónico de contacto:</strong> <a href="mailto:monteleonegabrieldino@gmail.com">monteleonegabrieldino@gmail.com</a></li>
         <li><strong>Teléfono:</strong> +34 611 43 24 19</li>
-        <li><strong>Actividad:</strong> Carpintería y fabricación de elementos de madera a medida (pérgolas, tarimas, revestimientos exteriores)</li>
+        <li><strong>Actividad:</strong> Carpintería a medida (pérgolas, tarimas, portones y celosías) y mantenimiento de viviendas</li>
       </ul>
 
       <h2>2. Objeto</h2>
@@ -57,12 +54,6 @@ const AvisoLegal = () => {
       <p>
         Las presentes condiciones se rigen por la legislación española. Para cualquier controversia derivada del uso
         de este sitio, las partes se someten a los juzgados y tribunales que correspondan conforme a derecho.
-      </p>
-
-      <p className="text-sm text-muted-foreground mt-10">
-        Este texto es un modelo orientativo y no sustituye el asesoramiento de un profesional. Se recomienda su
-        revisión por un gestor o asesor legal antes de su publicación definitiva, en especial respecto a los datos
-        identificativos y la dirección de contacto a publicar.
       </p>
     </LegalLayout>
   );

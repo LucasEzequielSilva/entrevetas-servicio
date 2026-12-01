@@ -12,8 +12,6 @@ const PoliticaPrivacidad = () => {
 
       <h2>1. Responsable del tratamiento</h2>
       <ul>
-        <li><strong>Titular:</strong> Dino Monteleone [PENDIENTE: nombre completo / razón social]</li>
-        <li><strong>NIF/CIF:</strong> [PENDIENTE]</li>
         <li><strong>Contacto:</strong> <a href="mailto:monteleonegabrieldino@gmail.com">monteleonegabrieldino@gmail.com</a></li>
       </ul>
 
@@ -80,11 +78,6 @@ const PoliticaPrivacidad = () => {
       <p>
         Podemos actualizar esta política en el futuro. Cualquier cambio relevante se reflejará en la fecha de
         "última actualización" al inicio de esta página.
-      </p>
-
-      <p className="text-sm text-muted-foreground mt-10">
-        Este texto es un modelo orientativo y no sustituye el asesoramiento de un profesional. Se recomienda su
-        revisión por un gestor o asesor legal antes de su publicación definitiva.
       </p>
     </LegalLayout>
   );
