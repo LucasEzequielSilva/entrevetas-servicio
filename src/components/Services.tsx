@@ -23,10 +23,19 @@ const Services = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[28px] md:text-[clamp(32px,3vw,40px)] tracking-tight mb-10 md:mb-14 leading-tight"
+          className="text-[28px] md:text-[clamp(32px,3vw,40px)] tracking-tight mb-3 md:mb-4 leading-tight"
         >
           {t("services.label")}
         </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="text-muted-foreground font-light text-[16px] md:text-[18px] leading-relaxed max-w-[620px] mb-10 md:mb-14"
+        >
+          {t("services.intro")}
+        </motion.p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-8 lg:gap-6 xl:gap-8">
           {services.map((service, i) => (
