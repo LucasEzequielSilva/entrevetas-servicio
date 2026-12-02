@@ -200,30 +200,20 @@ const Hero = () => {
 
       {/* Hero content */}
       <motion.div className="relative z-10 px-8 md:px-16 max-w-3xl lg:max-w-[960px] mt-8 md:mt-0" style={{ y: contentY }}>
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        {/* Título, bajada y botones sin animación de entrada: visibles desde el primer pintado (LCP). */}
+        <h1
           className="text-[36px] md:text-[clamp(48px,4.5vw,64px)] text-primary-foreground leading-[1.08] tracking-tight mb-5"
         >
           {t("hero.title")}
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        </h1>
+        <p
           className="text-[16px] md:text-[18px] text-primary-foreground/70 max-w-[520px] font-light leading-[1.5] mb-8"
         >
           {t("hero.subtitle")}
-        </motion.p>
+        </p>
 
         {/* CTA buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.2 }}
-          className="flex flex-wrap items-center gap-4"
-        >
+        <div className="flex flex-wrap items-center gap-4">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -242,7 +232,7 @@ const Hero = () => {
           >
             {t("hero.services")}
           </a>
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );
