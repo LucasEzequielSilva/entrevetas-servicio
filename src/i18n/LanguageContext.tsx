@@ -10,11 +10,14 @@ interface LanguageContextType {
 // eslint-disable-next-line react-refresh/only-export-components
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>(() => {
-    const browserLang = navigator.language.slice(0, 2) as Language;
-    return ["es", "en", "de", "nl", "fr", "it"].includes(browserLang) ? browserLang : "es";
-  });
+const detectBrowserLanguage = (): Language => {
+  if (typeof navigator === "undefined") return "es";
+  const browserLang = navigator.language.slice(0, 2) as Language;
+  return ["es", "en", "de", "nl", "fr", "it"].includes(browserLang) ? browserLang : "es";
+};
+
+export const LanguageProvider = ({ children, initialLanguage }: { children: ReactNode; initialLanguage?: Language }) => {
+  const [language, setLanguage] = useState<Language>(() => initialLanguage ?? detectBrowserLanguage());
 
   const t = useCallback(
     (key: string) => translations[language]?.[key] ?? translations["es"]?.[key] ?? key,

@@ -2,7 +2,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import type { ReactNode } from "react";
+import type { Language } from "./i18n/translations";
 import { LanguageProvider } from "./i18n/LanguageContext";
 import Index from "./pages/Index";
 import BrandGuide from "./pages/BrandGuide";
@@ -13,13 +15,14 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+// El router lo pone cada entrada: BrowserRouter en el cliente, StaticRouter en el prerender.
+const App = ({ router: Router, initialLanguage }: { router: (p: { children: ReactNode }) => JSX.Element; initialLanguage?: Language }) => (
   <QueryClientProvider client={queryClient}>
-    <LanguageProvider>
+    <LanguageProvider initialLanguage={initialLanguage}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <Router>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/brand" element={<BrandGuide />} />
@@ -29,7 +32,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </BrowserRouter>
+        </Router>
       </TooltipProvider>
     </LanguageProvider>
   </QueryClientProvider>
