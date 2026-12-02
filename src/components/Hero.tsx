@@ -1,12 +1,13 @@
 import React from "react";
 import { motion, useScroll, useTransform, AnimatePresence, useMotionValueEvent } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import heroVideo from "@/assets/hero-video.mp4";
-import navLogoDark from "@/assets/ev-logo-dark.png";
-import navLogoWhite from "@/assets/ev-logo-white.png";
+import heroMobile from "@/assets/hero-mobile.webp";
+import navLogoDark from "@/assets/ev-logo-horizontal.webp";
 import { useLanguage } from "@/i18n/LanguageContext";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { WHATSAPP_URL } from "@/constants/contact";
+import { WHATSAPP_URL_HERO } from "@/constants/contact";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 const navLinks = [
   { key: "nav.services", href: "#services" },
@@ -26,7 +27,18 @@ const Hero = () => {
   const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+
+  // Mobile gets a lightweight static image instead of the video to save data/load time.
+  // Checked via matchMedia (not just CSS) so the video file isn't even requested on phones.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    setIsDesktop(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -39,26 +51,33 @@ const Hero = () => {
 
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => {
-    const heroH = sectionRef.current?.offsetHeight ?? 800;
-    setScrolled(v > heroH - 100);
+    setScrolled(v > 10);
   });
 
-  const whatsappUrl = WHATSAPP_URL;
+  const whatsappUrl = WHATSAPP_URL_HERO;
 
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[100dvh] flex items-center overflow-hidden p-4 md:p-6"
+      className="relative min-h-[100dvh] flex items-center overflow-hidden px-4 pb-4 pt-[76px] md:px-6 md:pb-6 md:pt-[92px]"
     >
-      <motion.div className="absolute inset-4 md:inset-6 rounded-2xl md:rounded-3xl overflow-hidden" style={{ y: imageY, scale: imageScale }}>
-        <video
-          src={heroVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover"
-        />
+      <motion.div className="absolute inset-x-4 bottom-4 top-[76px] md:inset-x-6 md:bottom-6 md:top-[92px] rounded-2xl md:rounded-3xl overflow-hidden" style={{ y: imageY, scale: imageScale }}>
+        {isDesktop ? (
+          <video
+            src={heroVideo}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <img
+            src={heroMobile}
+            alt="Detalle de veta de madera, carpintería Entre Vetas"
+            className="w-full h-full object-cover"
+          />
+        )}
         <motion.div
           className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/40 to-transparent"
           style={{ opacity: overlayOpacity }}
@@ -66,34 +85,26 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
       </motion.div>
 
-      {/* Hero-only Nav (transparent, visible in hero) */}
-      <nav className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-8 md:px-16 py-6 md:py-8">
-        <img src={navLogoWhite} alt="Entre Vetas" className="w-[60px] md:w-[80px] h-auto drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]" />
-        <div className="flex items-center gap-6 md:gap-8">
-          {navLinks.map((link) => (
-            <a key={link.key} href={link.href} onClick={(e) => smoothScroll(e, link.href)}
-              className="hidden min-[900px]:inline text-[12px] tracking-widest uppercase text-primary-foreground/70 hover:text-primary-foreground transition-colors duration-300"
-            >{t(link.key)}</a>
-          ))}
-          <LanguageSwitcher />
-          <button onClick={() => setMenuOpen(true)} className="min-[900px]:hidden flex flex-col justify-center items-center gap-[5px] p-1" aria-label="Open menu">
-            <span className="block w-[24px] h-[2px] bg-primary-foreground rounded-sm" />
-            <span className="block w-[24px] h-[2px] bg-primary-foreground rounded-sm" />
-            <span className="block w-[24px] h-[2px] bg-primary-foreground rounded-sm" />
-          </button>
-        </div>
-      </nav>
-
-      {/* Sticky Nav */}
-      <nav className={`fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-8 md:px-16 py-3 transition-all duration-700 ease-out bg-white shadow-sm ${scrolled ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"}`}>
-        <motion.img
-          src={navLogoDark}
-          alt="Entre Vetas"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="h-[30px] md:h-[38px] w-auto"
-        />
+      {/* Header (always visible, white) */}
+      <nav className={`fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-8 md:px-16 py-3 transition-shadow duration-500 bg-white ${scrolled ? "shadow-sm" : "shadow-none"}`}>
+        <a
+          href="/"
+          aria-label="Entre Vetas — inicio"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="shrink-0"
+        >
+          <motion.img
+            src={navLogoDark}
+            alt="Entre Vetas"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="h-[36px] md:h-[44px] w-auto"
+          />
+        </a>
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -188,7 +199,7 @@ const Hero = () => {
       </AnimatePresence>
 
       {/* Hero content */}
-      <motion.div className="relative z-10 px-8 md:px-16 max-w-3xl mt-8 md:mt-0" style={{ y: contentY }}>
+      <motion.div className="relative z-10 px-8 md:px-16 max-w-3xl lg:max-w-[960px] mt-8 md:mt-0" style={{ y: contentY }}>
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -217,7 +228,8 @@ const Hero = () => {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-[#3C6E47] hover:bg-[#345f3e] text-white px-6 h-[48px] rounded-full text-[15px] font-medium transition-colors duration-300"
+            onClick={() => trackWhatsAppClick("hero")}
+            className="inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-accent-foreground px-6 h-[48px] rounded-full text-[15px] font-medium transition-colors duration-300"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
